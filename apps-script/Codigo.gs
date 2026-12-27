@@ -1,9 +1,8 @@
 /**
  * Recebe as respostas da pesquisa, guarda na planilha e manda um .csv
- * com todas elas para o e-mail do dono da planilha.
+ * com todas elas para o e-mail do dono do script.
  *
- * Cole este arquivo em Extensões > Apps Script, dentro de uma planilha do Google.
- * @OnlyCurrentDoc
+ * Projeto avulso do Apps Script: a planilha é criada sozinha na primeira vez.
  */
 
 const ABA = 'Respostas';
@@ -61,11 +60,17 @@ function doPost(e) {
 
 /** Rode esta função uma vez no editor para autorizar e conferir se o e-mail chega. */
 function testarEmail() {
+  const trava = LockService.getScriptLock();
+  trava.waitLock(20000);
   mandarEmail('teste', abrirAba());
+  trava.releaseLock();
 }
 
 function abrirAba() {
-  const planilha = SpreadsheetApp.getActiveSpreadsheet();
+  const guardado = PropertiesService.getScriptProperties();
+  const id = guardado.getProperty('PLANILHA');
+  const planilha = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('Respostas da pesquisa ACDB');
+  if (!id) guardado.setProperty('PLANILHA', planilha.getId());
   let aba = planilha.getSheetByName(ABA);
   if (!aba) {
     aba = planilha.insertSheet(ABA);
