@@ -68,12 +68,11 @@ h1 { font-size: clamp(2rem, 8vw, 2.75rem); margin: 0 0 12px; outline: none; }
 h2 { font-size: 1.25rem; margin: 0 0 8px; }
 .divisa { margin: 48px 0 -4px; padding-top: 28px; border-top: 1px solid #45322c; font-size: 1.5rem; }
 p { margin: 0; max-width: 60ch; }
-.junto { white-space: nowrap; }
 
 fieldset, .campo { position: relative; border: 0; margin: 32px 0 0; padding: 0; min-width: 0; }
 legend, .campo label { display: block; padding: 0; margin-bottom: 10px; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
 
-textarea {
+textarea, input[type="text"] {
   display: block;
   width: 100%;
   padding: 12px 14px;
@@ -82,10 +81,9 @@ textarea {
   border: 1px solid var(--contorno);
   border-radius: 4px;
   font: inherit;
-  resize: vertical;
-  field-sizing: content;
-  min-height: calc(3lh + 26px);
 }
+input[type="text"] { min-height: 52px; }
+textarea { resize: vertical; field-sizing: content; min-height: calc(3lh + 26px); }
 #historia, #lembranca { min-height: calc(5lh + 26px); }
 
 .opcoes { display: grid; gap: 8px; }
@@ -141,9 +139,9 @@ button { min-height: 52px; padding: 10px 24px; border: 1px solid var(--contorno)
 
 .erro { margin-top: 8px; color: var(--vermelho); }
 .aviso { margin-top: 32px; padding: 14px 16px; border: 1px solid var(--vermelho); border-radius: 4px; background: var(--preto); color: var(--vermelho); }
-.com-erro textarea, .com-erro .opcoes label { border-color: var(--vermelho); }
+.com-erro :is(textarea, input[type="text"]), .com-erro .opcoes label { border-color: var(--vermelho); }
 
-:is(button, textarea, a):focus-visible, .opcoes label:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
+:is(button, textarea, input[type="text"], a):focus-visible, .opcoes label:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
 .bolas label:has(:focus-visible) { outline: 3px solid var(--osso); outline-offset: 5px; }
 
 @media (min-width: 48rem) {

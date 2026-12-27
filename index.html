@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pesquisa da Academia do Bilhar</title>
-<meta name="description" content="Pesquisa anônima sobre os episódios da Academia do Bilhar.">
+<meta name="description" content="Pesquisa sobre os episódios da Academia do Bilhar.">
 <meta name="theme-color" content="#21130f">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,13 +26,17 @@
 <main>
   <noscript><p class="aviso">Esta pesquisa precisa de JavaScript. Ative no navegador e recarregue a página.</p></noscript>
 
-  <form name="pesquisa-academia-do-bilhar" method="POST" data-netlify="true" netlify-honeypot="nao_preencher" autocomplete="off" novalidate hidden>
-    <input type="hidden" name="form-name" value="pesquisa-academia-do-bilhar">
+  <form autocomplete="off" novalidate hidden>
     <p hidden><label>Não preencha este campo <input name="nao_preencher" tabindex="-1"></label></p>
 
     <section data-etapa="1" aria-labelledby="t1">
       <h1 id="t1" tabindex="-1" aria-describedby="passo">Antes de rever</h1>
-      <p>Pesquisa anônima sobre os episódios da Academia do Bilhar. Não peço nome nem <span class="junto">e-mail</span>.</p>
+      <p>Pesquisa sobre os episódios da Academia do Bilhar. Seu nome vai junto com as respostas.</p>
+
+      <div class="campo" data-obrigatorio>
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" name="nome" maxlength="80" autocomplete="name">
+      </div>
 
       <fieldset data-obrigatorio>
         <legend>Me conhece pessoalmente?</legend>
