@@ -1,7 +1,7 @@
 (() => {
   const CHAVE = 'pesquisa-academia-do-bilhar';
   // Endereço do app da web do Google Apps Script. Passo a passo no README.
-  const ENDERECO = '';
+  const ENDERECO = 'https://script.google.com/macros/s/AKfycbywSFwCXsJ0i54kAc1-XtcdotUUOSywFzye5IF_PU0IdSkFE9MDhtbXJeZPK_62yVnP/exec';
   const ESPERA_MAXIMA = 30000;
   const form = document.querySelector('form');
   const lembranca = document.getElementById('campo-lembranca');
