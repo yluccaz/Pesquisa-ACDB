@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesquisa da Academia do Bilhar</title>
+<meta name="description" content="Pesquisa anônima sobre os episódios da Academia do Bilhar.">
+<meta name="theme-color" content="#21130f">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="fontes/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body data-etapa="1">
+
+<header>
+  <div class="topo">
+    <img class="logo" src="logo.webp" alt="Academia do Bilhar" width="104" height="104">
+    <div class="progresso">
+      <p id="passo">Etapa 1 de 4</p>
+      <div class="tabela" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <noscript><p class="aviso">Esta pesquisa precisa de JavaScript. Ative no navegador e recarregue a página.</p></noscript>
+
+  <form name="pesquisa-academia-do-bilhar" method="POST" data-netlify="true" netlify-honeypot="nao_preencher" autocomplete="off" novalidate hidden>
+    <input type="hidden" name="form-name" value="pesquisa-academia-do-bilhar">
+    <p hidden><label>Não preencha este campo <input name="nao_preencher" tabindex="-1"></label></p>
+
+    <section data-etapa="1" aria-labelledby="t1">
+      <h1 id="t1" tabindex="-1" aria-describedby="passo">Antes de rever</h1>
+      <p>Pesquisa anônima sobre os episódios da Academia do Bilhar. Não peço nome nem <span class="junto">e-mail</span>.</p>
+
+      <fieldset data-obrigatorio>
+        <legend>Me conhece pessoalmente?</legend>
+        <div class="opcoes duas">
+          <label><input type="radio" name="antes_me_conhece" value="Sim"> Sim</label>
+          <label><input type="radio" name="antes_me_conhece" value="Não"> Não</label>
+        </div>
+      </fieldset>
+
+      <fieldset data-obrigatorio>
+        <legend>Quais episódios já viu?</legend>
+        <div class="opcoes duas">
+          <label><input type="radio" name="antes_episodios_vistos" value="EP0"> EP0</label>
+          <label><input type="radio" name="antes_episodios_vistos" value="EP1"> EP1</label>
+          <label><input type="radio" name="antes_episodios_vistos" value="Os dois"> Os dois</label>
+          <label><input type="radio" name="antes_episodios_vistos" value="Nenhum"> Nenhum</label>
+        </div>
+      </fieldset>
+
+      <div class="campo" id="campo-lembranca" data-obrigatorio>
+        <label for="lembranca">Sem rever, o que você lembra da história?</label>
+        <textarea id="lembranca" name="antes_o_que_lembra" rows="5"></textarea>
+      </div>
+
+      <p class="nota">Depois de avançar, não dá pra voltar e mudar estas respostas.</p>
+      <div class="acoes"><button type="button" class="principal" data-ir="2">Avançar</button></div>
+    </section>
+
+    <section data-etapa="2" aria-labelledby="t2" hidden>
+      <h1 id="t2" tabindex="-1" aria-describedby="passo">Episódios</h1>
+      <p>Assista antes de avançar. As próximas perguntas são sobre a história.</p>
+
+      <div class="videos">
+        <div>
+          <h2>EP0</h2>
+          <div class="video" data-titulo="EP0" data-video="https://youtu.be/3czPue29cDU"></div>
+        </div>
+        <div>
+          <h2>EP1</h2>
+          <div class="video" data-titulo="EP1" data-video="https://youtu.be/avE79rsYx0A"></div>
+        </div>
+      </div>
+
+      <fieldset data-obrigatorio>
+        <legend>Reviu agora?</legend>
+        <div class="opcoes duas">
+          <label><input type="radio" name="reviu_agora" value="Os dois inteiros"> Os dois inteiros</label>
+          <label><input type="radio" name="reviu_agora" value="Só um"> Só um</label>
+          <label><input type="radio" name="reviu_agora" value="Parei no meio"> Parei no meio</label>
+          <label><input type="radio" name="reviu_agora" value="Não"> Não</label>
+        </div>
+      </fieldset>
+
+      <div class="acoes"><button type="button" class="principal" data-ir="3">Avançar</button></div>
+    </section>
+
+    <section data-etapa="3" aria-labelledby="t3" hidden>
+      <h1 id="t3" tabindex="-1" aria-describedby="passo">Depois</h1>
+      <p>Responda com o que você entendeu. Se não souber, escreva “não sei”.</p>
+
+      <div class="campo" data-obrigatorio>
+        <label for="historia">Conte a história com suas palavras</label>
+        <textarea id="historia" name="depois_historia" rows="7"></textarea>
+      </div>
+      <div class="campo" data-obrigatorio>
+        <label for="casa">Por que o Blanko foi pra casa do Gustavo?</label>
+        <textarea id="casa" name="depois_por_que_foi_pra_casa" rows="3"></textarea>
+      </div>
+      <div class="campo" data-obrigatorio>
+        <label for="causa">O que matou a Sam?</label>
+        <textarea id="causa" name="depois_o_que_matou" rows="3"></textarea>
+      </div>
+      <h2 class="divisa">Opcionais</h2>
+
+      <div class="campo">
+        <label for="perdeu">Se perdeu em alguma hora? Qual?</label>
+        <textarea id="perdeu" name="depois_onde_se_perdeu" rows="3"></textarea>
+      </div>
+
+      <fieldset>
+        <legend>Ritmo do EP0</legend>
+        <div class="opcoes tres">
+          <label><input type="radio" name="depois_ritmo_ep0" value="Arrastado"> Arrastado</label>
+          <label><input type="radio" name="depois_ritmo_ep0" value="Bom"> Bom</label>
+          <label><input type="radio" name="depois_ritmo_ep0" value="Corrido"> Corrido</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Ritmo do EP1</legend>
+        <div class="opcoes tres">
+          <label><input type="radio" name="depois_ritmo_ep1" value="Arrastado"> Arrastado</label>
+          <label><input type="radio" name="depois_ritmo_ep1" value="Bom"> Bom</label>
+          <label><input type="radio" name="depois_ritmo_ep1" value="Corrido"> Corrido</label>
+        </div>
+      </fieldset>
+
+      <div class="campo">
+        <label for="preferido">Qual preferiu e por quê?</label>
+        <textarea id="preferido" name="depois_qual_preferiu" rows="3"></textarea>
+      </div>
+
+      <fieldset>
+        <legend>Veria o próximo?</legend>
+        <div class="bolas">
+          <label><input type="radio" name="depois_veria_o_proximo" value="1" aria-describedby="escala"><em>1</em></label>
+          <label><input type="radio" name="depois_veria_o_proximo" value="2" aria-describedby="escala"><em>2</em></label>
+          <label><input type="radio" name="depois_veria_o_proximo" value="3" aria-describedby="escala"><em>3</em></label>
+          <label><input type="radio" name="depois_veria_o_proximo" value="4" aria-describedby="escala"><em>4</em></label>
+          <label><input type="radio" name="depois_veria_o_proximo" value="5" aria-describedby="escala"><em>5</em></label>
+        </div>
+        <p class="escala" id="escala"><span>1 é não veria</span> <span>5 é veria com certeza</span></p>
+      </fieldset>
+
+      <p class="aviso" id="falha" role="alert" hidden></p>
+      <div class="acoes">
+        <button type="submit" class="principal">Enviar respostas</button>
+        <button type="button" data-ir="2">Voltar aos episódios</button>
+      </div>
+    </section>
+  </form>
+
+  <section data-etapa="4" aria-labelledby="t4" hidden>
+    <h1 id="t4" tabindex="-1" aria-describedby="passo">Obrigado</h1>
+    <p>Suas respostas foram enviadas. Pode fechar a página.</p>
+  </section>
+</main>
+</body>
+</html>
