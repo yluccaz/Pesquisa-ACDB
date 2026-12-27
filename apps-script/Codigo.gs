@@ -93,7 +93,7 @@ function mandarEmail(nome, aba) {
     to: Session.getEffectiveUser().getEmail(),
     subject: 'Nova resposta da pesquisa: ' + limpo,
     body: limpo + ' respondeu a pesquisa.\n\nO .csv em anexo tem todas as respostas até agora: ' + (linhas.length - 1) + '.',
-    attachments: [Utilities.newBlob(montarCsv(linhas), 'text/csv', 'respostas-pesquisa.csv')],
+    attachments: [Utilities.newBlob('', 'text/csv; charset=utf-8', 'respostas-pesquisa.csv').setDataFromString(montarCsv(linhas), 'UTF-8')],
   });
 }
 
